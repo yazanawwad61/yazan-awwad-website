@@ -22,7 +22,10 @@
   border-radius: 4px;
   outline: none;
 }
-.carousel-track::-webkit-scrollbar { display: none; }
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
 
 .carousel-slide {
   flex: 0 0 100%;
@@ -67,10 +70,12 @@
   justify-content: center;
   transition: all 0.2s;
 }
+
 .carousel-btn:hover:not(:disabled) {
   border-color: var(--terracotta);
   color: var(--terracotta);
 }
+
 .carousel-btn:disabled {
   opacity: 0.35;
   cursor: default;
@@ -88,6 +93,7 @@
   display: flex;
   gap: 8px;
 }
+
 .carousel-dot {
   width: 7px;
   height: 7px;
@@ -98,6 +104,7 @@
   cursor: pointer;
   transition: background 0.2s, transform 0.2s;
 }
+
 .carousel-dot.active {
   background: var(--terracotta);
   transform: scale(1.35);
@@ -111,6 +118,63 @@
 }
 
 @media (max-width: 768px) {
-  .carousel { margin-bottom: 40px; }
-  .carousel-dots { display: none; }
+  .carousel {
+    margin-bottom: 40px;
+  }
+
+  .carousel-dots {
+    display: none;
+  }
+}
+
+/* ── Arrows overlaid on the photo (left / right) ── */
+.carousel-btn {
+  position: absolute;
+  top: calc(min(560px, 72vw) / 2);
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border: none;
+  color: var(--ink);
+  background: rgba(250, 248, 245, 0.88);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.22);
+}
+
+.carousel-prev {
+  left: 16px;
+}
+
+.carousel-next {
+  right: 16px;
+}
+
+.carousel-btn:hover:not(:disabled) {
+  background: var(--terracotta);
+  color: #fff;
+}
+
+/* hide an arrow when there is nothing further in that direction */
+.carousel-btn:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.carousel-footer {
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .carousel-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .carousel-prev {
+    left: 10px;
+  }
+
+  .carousel-next {
+    right: 10px;
+  }
 }
